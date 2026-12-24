@@ -1,0 +1,216 @@
+/* CSS VARIABLES */
+
+:root {
+    --primary: #163b72;
+    --secondary: #2563eb;
+    --background: #f1f5f9;
+    --radius: 12px;
+}
+
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+}
+
+
+/* HEADER */
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 400px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: linear-gradient(
+        120deg,
+        #163b72,
+        #2563eb
+    );
+}
+
+
+/* PROFILE CARD */
+
+.profile-card {
+    background: white;
+
+    padding: 40px;
+
+    border-radius: var(--radius);
+
+    width: 85%;
+
+    max-width: 550px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+
+    animation: appear 1s ease forwards;
+}
+
+
+/* BUTTON */
+
+button {
+    background: var(--primary);
+
+    color: white;
+
+    padding: 13px 25px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: all 0.4s ease;
+}
+
+button:hover {
+    background: var(--secondary);
+
+    transform: translateY(-4px);
+}
+
+
+/* ABOUT */
+
+.about {
+    background: white;
+
+    margin: 25px;
+
+    padding: 30px;
+
+    border-radius: var(--radius);
+}
+
+
+/* SKILLS */
+
+.skills {
+    padding: 25px;
+
+    text-align: center;
+}
+
+.skill-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 1rem;
+}
+
+.skill-card {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: var(--radius);
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+    transition: transform 0.3s ease;
+}
+
+.skills .skill-card:hover {
+    transform: translateY(-6px);
+}
+
+
+/* ANIMATION */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* FOOTER */
+
+footer {
+    background: var(--primary);
+
+    color: white;
+
+    text-align: center;
+
+    padding: 20px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .profile-card {
+        padding: 25px;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
